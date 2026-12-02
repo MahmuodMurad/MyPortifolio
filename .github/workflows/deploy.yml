@@ -24,12 +24,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out source (myportifolio)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           path: src
 
       - name: Check out Pages branch (master)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: master
           path: out
