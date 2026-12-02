@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio Dashboard</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Sign in -->
+  <section class="login" id="login" hidden>
+    <form class="login-card" id="loginForm">
+      <img class="logo" src="../img/profile.webp" alt="">
+      <h1>Portfolio Dashboard</h1>
+      <p class="muted">Edit everything on your portfolio. Changes are saved to GitHub and go live automatically about a minute after you publish.</p>
+
+      <label class="field">
+        <span>GitHub access token</span>
+        <input type="password" id="token" autocomplete="off" placeholder="github_pat_…" required>
+      </label>
+      <label class="check"><input type="checkbox" id="remember" checked> Remember me on this device</label>
+      <button class="btn primary wide" type="submit" id="loginBtn">Sign in</button>
+      <p class="error" id="loginError" hidden></p>
+
+      <details class="help">
+        <summary>How do I get a token?</summary>
+        <ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
+          <li><b>Repository access:</b> “Only select repositories” → <code id="repoName1">MyPortifolio</code>.</li>
+          <li><b>Permissions → Repository:</b> <i>Contents</i> = Read and write. Optional: <i>Actions</i> = Read-only (to show deploy progress).</li>
+          <li>Generate, copy it, and paste it above. It never leaves your browser except to talk to GitHub.</li>
+        </ol>
+      </details>
+      <details class="help">
+        <summary>Repository settings</summary>
+        <div class="grid2">
+          <label class="field"><span>Owner</span><input id="cfgOwner"></label>
+          <label class="field"><span>Repository</span><input id="cfgRepo"></label>
+          <label class="field"><span>Branch</span><input id="cfgBranch"></label>
+          <label class="field"><span>Site folder</span><input id="cfgDir"></label>
+        </div>
+      </details>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <header class="top">
+      <div class="top-left">
+        <button class="icon-btn menu" id="sideToggle" aria-label="Sections">☰</button>
+        <img class="logo sm" src="../img/profile.webp" alt="">
+        <div>
+          <strong>Dashboard</strong>
+          <span class="status" id="status">Loading…</span>
+        </div>
+      </div>
+      <div class="top-right">
+        <button class="btn ghost" id="discardBtn" type="button" disabled>Discard</button>
+        <button class="btn ghost" id="previewBtn" type="button">Preview ↗</button>
+        <button class="btn primary" id="publishBtn" type="button" disabled>Publish</button>
+        <button class="icon-btn" id="logoutBtn" type="button" title="Sign out" aria-label="Sign out">⎋</button>
+      </div>
+    </header>
+
+    <nav class="side" id="side"></nav>
+    <main class="main" id="main"></main>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+name: Deploy site to GitHub Pages
+
+# Publishes the static site in site/ to the root of the master branch,
+# which GitHub Pages serves. Runs on every change to site/ on myportifolio
+# (including commits made by the /admin dashboard).
+on:
+  push:
+    branches: [myportifolio]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source (myportifolio)
+        uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: Check out Pages branch (master)
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          path: out
+
+      - name: Copy site/ to the Pages branch
+        # --delete removes files that were deleted from site/, but never touches
+        # master's own .git and .github (e.g. the snake workflow).
+        run: |
+          rsync -a --delete \
+            --exclude '.git' --exclude '.github' --exclude 'README.md' \
+            src/site/ out/
+
+      - name: Commit and push
+        working-directory: out
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Deploy site from myportifolio@${GITHUB_SHA::7}"
+          git push origin master
